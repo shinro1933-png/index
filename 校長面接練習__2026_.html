@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高校入試 面接チャレンジ！</title>
+<style>
+:root{--navy:#17345c;--blue:#2876c7;--sky:#eaf4ff;--ink:#203047;--muted:#65758b;--gold:#ffc94a;--green:#198754;--red:#c43d4d;--paper:#fff;--line:#dce5ef}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#eaf4ff,#f7f4ff 55%,#fff8e9);font-family:system-ui,-apple-system,"Yu Gothic UI","Meiryo",sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header strong{font-size:1.1rem}header span{font-size:.82rem;opacity:.85}
+main{max-width:980px;margin:24px auto;padding:0 16px 48px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:0 12px 35px #233c5b12;margin-bottom:18px}
+.hero{background:linear-gradient(120deg,#1c4778,#2876c7);color:white;overflow:hidden;position:relative}.hero:after{content:"🎓";font-size:110px;position:absolute;right:28px;bottom:-18px;opacity:.23}
+h1{font-size:clamp(1.7rem,4vw,2.5rem);margin:4px 0 8px}.hero p{max-width:650px;line-height:1.8}.tag{display:inline-block;background:#ffffff24;border:1px solid #ffffff55;padding:5px 10px;border-radius:99px;font-size:.8rem}
+h2{font-size:1.25rem;margin:0 0 16px;color:var(--navy)}h3{font-size:1.02rem;margin:12px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:.9rem;margin:0 0 6px}input,select,textarea{width:100%;border:1px solid #cbd7e5;border-radius:11px;padding:12px 13px;font:inherit;background:white;color:var(--ink)}textarea{min-height:88px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid #2876c733;border-color:var(--blue)}
+small,.muted{color:var(--muted);font-size:.83rem;line-height:1.6}.btn{border:0;border-radius:12px;padding:12px 18px;background:var(--blue);color:white;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #17518d}.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}.secondary{background:#eaf1f8;color:var(--navy);box-shadow:none;border:1px solid var(--line)}.gold{background:var(--gold);color:#533b00;box-shadow:0 4px 0 #d99d1c}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hidden{display:none!important}.notice{padding:12px 14px;border-radius:12px;background:#fff7df;border:1px solid #f1dfaa;color:#624b0b;font-size:.88rem;line-height:1.6}.good{background:#e9f8ef;border-color:#b8e4c7;color:#145c32}.bad{background:#fff0f1;border-color:#f0c4c8;color:#8c2632}
+.progress{height:9px;background:#e8eef5;border-radius:20px;overflow:hidden;margin:12px 0 4px}.progress>div{height:100%;background:linear-gradient(90deg,#42a5f5,#36b37e);width:0;transition:width .3s}
+.qtop{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.counter{font-weight:800;color:var(--blue)}.category{background:#edf4ff;color:#245a91;border-radius:99px;padding:5px 10px;font-size:.8rem;font-weight:700}
+.interviewer{display:flex;gap:16px;align-items:center;margin:18px 0}.avatar{width:82px;height:82px;border-radius:24px;background:#eaf4ff;display:grid;place-items:center;font-size:48px;flex:none}.bubble{background:#f1f6fc;border-radius:18px;padding:16px;line-height:1.8;position:relative;flex:1}.bubble:before{content:"";position:absolute;left:-8px;top:26px;border-width:8px 8px 8px 0;border-style:solid;border-color:transparent #f1f6fc transparent transparent}
+.question{font-size:1.25rem;font-weight:800;line-height:1.7;margin:18px 0}.rubric div{background:#f5f8fc;border-radius:12px;padding:10px;text-align:center}.rubric b{display:block;color:var(--navy);font-size:1.1rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}th{background:#f3f7fb;color:var(--navy)}
+.tips{border:1px solid #f1dfaa;background:#fffaf0;border-radius:14px;padding:12px 14px;margin:14px 0;line-height:1.7}
+.tips summary{cursor:pointer;font-weight:800;color:#624b0b}.tips ul{margin:8px 0;padding-left:1.3em}.tips .hit{display:inline-block;background:#e9f8ef;color:#145c32;border:1px solid #b8e4c7;border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:700;margin:6px 0}.tips .ex{background:#fff;border:1px dashed #e3cf8c;border-radius:10px;padding:9px 11px;white-space:pre-wrap}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:10px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.interviewer{align-items:flex-start}.avatar{width:60px;height:60px;font-size:36px}.bubble:before{display:none}}
+</style>
+</head>
+<body>
+<header><strong>🎓 高校入試 面接チャレンジ！</strong><span>自分の言葉で答えて、面接力を伸ばそう</span></header>
+<main>
+<section id="home" class="panel hero">
+ <span class="tag">全13問・回答記録対応</span>
+ <h1>面接チャレンジ！</h1>
+ <p>志望校や自分の長所・短所を登録して、本番を想定した全13問の面接に挑戦しよう。回答ごとに質問のポイントや回答例を確認できます。回答内容は記録して提出できます。</p>
+ <div class="actions"><button class="btn gold" onclick="show('profile')">面接の準備を始める ▶</button></div>
+</section>
+<section id="profile" class="panel hidden">
+ <h2>① あなたのプロフィール</h2>
+ <div class="grid">
+  <div><label for="student">名前（ニックネーム可）</label><input id="student" placeholder="例：さくら"></div>
+  <div><label for="school">志望校（大阪府内の公立・私立高校）</label><input id="school" list="schools" placeholder="学校名を入力・候補から選択"><datalist id="schools"></datalist><small>公立高校・私立高校から選べます。候補にない学校は直接入力できます。</small></div>
+  <div><label for="course">学科・コース</label><input id="course" placeholder="例：普通科、総合学科"></div>
+  <div><label for="strength">自分の長所</label><textarea id="strength" placeholder="例：最後まで粘り強く努力できる"></textarea></div>
+  <div><label for="weakness">自分の短所</label><textarea id="weakness" placeholder="例：人前で話すと緊張しやすい"></textarea></div>
+  <div><label for="effort">中学校で頑張ったこと</label><textarea id="effort" placeholder="例：部活動、委員会、勉強、行事など"></textarea></div>
+  <div><label for="club">部活動・委員会・係活動</label><textarea id="club" placeholder="活動内容や役割"></textarea></div>
+  <div><label for="future">高校で頑張りたいこと・将来の目標</label><textarea id="future" placeholder="高校生活で挑戦したいこと"></textarea></div>
+  <div class="full"><label for="schoolFeatures">志望校の特徴</label><textarea id="schoolFeatures" placeholder="例：英語教育に力を入れている／探究活動が盛ん／部活動が活発／少人数授業がある など"></textarea><small>学校説明会や学校案内で知ったことなど、自分が魅力に感じた特徴を記入しましょう。</small></div>
+ </div>
+ <div class="notice" style="margin-top:14px">学校候補には、大阪府内の公立高校と、府が公表している私立高校（全日制・通信制）を登録しています。学校名は候補から選ぶほか、直接入力することもできます。</div>
+ <div class="actions"><button class="btn secondary" onclick="show('home')">戻る</button><button class="btn" onclick="prepareGame()">プロフィールを登録して面接開始 ▶</button><button class="btn secondary" onclick="clearSavedAnswers()">保存した回答を消去</button></div>
+ <small class="muted">プロフィールを変更しても、これまでに入力した回答は各質問の入力欄に残ります。</small>
+</section>
+<section id="interview" class="panel hidden">
+ <div class="qtop"><span class="counter" id="counter">第1問 / 13問</span><span class="category" id="category">自己理解</span></div>
+ <div class="progress"><div id="bar"></div></div>
+ <div class="interviewer"><div class="avatar">🧑‍🏫</div><div class="bubble"><b>面接官</b><br>落ち着いて、自分の言葉で答えてください。</div></div>
+ <div class="question" id="question"></div>
+ <div id="situationTips"></div>
+ <label for="answer">あなたの回答</label><textarea id="answer" placeholder="面接官に話すつもりで、具体的に入力しましょう。"></textarea>
+ <div class="qtop"><small id="chars">0文字</small><small>目安：50～200文字程度（質問によって異なります）</small></div>
+ <div class="actions"><button class="btn" id="submitAnswer" onclick="evaluateAnswer()">回答を確定する</button></div>
+ <div id="aiStatus" class="muted" style="margin-top:10px"></div>
+</section>
+<section id="feedback" class="panel hidden">
+ <div class="qtop"><span class="counter" id="fbCounter">第1問の振り返り</span><span class="category" id="fbCategory"></span></div>
+ <h2>回答のフィードバック</h2>
+ <div id="fbContent"></div>
+ <div class="actions"><button class="btn" onclick="nextQuestion()">次の問題へ ▶</button></div>
+</section>
+<section id="result" class="panel hidden">
+ <div style="text-align:center">
+  <div style="font-size:64px" id="resultIcon">🏆</div>
+  <h1 id="resultTitle">面接練習おつかれさまでした！</h1>
+  </div>
+ <h2>回答の記録</h2><div id="summary"></div>
+ <h2 style="margin-top:22px">次回に向けたアドバイス</h2><div id="overallAdvice" class="notice"></div>
+ <div class="notice" style="margin-top:18px">回答データを先生に提出するには、「回答記録をWord文書で保存」を押して .doc ファイルを保存し、Google Classroomの課題に添付してください。回答データはこの端末だけでは先生に自動送信されません。</div>
+ <div class="actions"><button class="btn gold" onclick="downloadWord()">回答記録をWord文書で保存 ↓</button><button class="btn" onclick="restart()">もう一度挑戦する 🔄</button><button class="btn secondary" onclick="show('profile')">プロフィールを見直す</button></div>
+</section>
+
+</main>
+<footer>高校入試 面接チャレンジ！｜回答はこの端末に一時保存されます。先生への提出には結果画面からWord文書を保存し、Google Classroomに添付してください。</footer>
+<script>
+const baseQuestions=[
+{c:'志望動機',q:'本校を志望した理由はなんですか。',a:'学校の特色と自分の興味・目標を結び付け、具体的な理由を話しましょう。'},
+{c:'中学校生活',q:'中学校生活で一番印象に残っていることは何ですか。',a:'印象に残っている出来事と、その理由や学んだことを具体的に話しましょう。'},
+{c:'高校生活',q:'高校でやりたいことは何ですか。',a:'学習・行事・学校生活などから具体的な目標を挙げ、取り組み方も説明しましょう。'},
+{c:'高校生活',q:'高校でやりたい部活動は何ですか。',a:'取り組みたい部活動と、その理由や高校で頑張りたいことを話しましょう。'},
+{c:'将来',q:'将来の夢はなんですか。',a:'将来の夢や目標と、そのために高校生活で努力したいことを話しましょう。'},
+{c:'中学校生活',q:'中学校での所属クラブと活動歴を教えてください。',a:'所属していた期間、役割、取り組んだことや得た経験を具体的に話しましょう。'},
+{c:'自己PR',q:'自己アピールを簡単にしてください。',a:'自分の強みを一つ選び、それが表れた経験と高校での生かし方を話しましょう。'},
+{c:'中学校生活',q:'中学校ではどんな委員会活動をしましたか。',a:'委員会名や役割、活動内容、自分なりに工夫したことを話しましょう。'},
+{c:'読書',q:'最近どんな本を読みましたか。また、どんな印象が残っていますか。',a:'本の題名や内容に触れ、特に印象に残った場面や考えたことを話しましょう。'},
+{c:'将来',q:'将来つきたい職業は何ですか。',a:'希望する職業とその理由、実現に向けて高校生活で取り組みたいことを話しましょう。'},
+{c:'時事問題',q:'最近のニュースで印象に残ったことはどんなことですか。',a:'ニュースの内容を簡潔に説明し、なぜ印象に残ったのか、自分の考えを話しましょう。'},
+{c:'通学',q:'通学の方法と時間を教えてください。',a:'利用する交通手段と所要時間を、分かりやすく具体的に答えましょう。'}
+];
+const publicSchools=["大阪府立北野高等学校","大阪府立天王寺高等学校","大阪府立大手前高等学校","大阪府立高津高等学校","大阪府立茨木高等学校","大阪府立豊中高等学校","大阪府立三国丘高等学校","大阪府立岸和田高等学校","大阪府立四條畷高等学校","大阪府立生野高等学校","大阪府立千里高等学校","大阪府立春日丘高等学校","大阪府立池田高等学校","大阪府立鳳高等学校","大阪府立住吉高等学校","大阪府立今宮高等学校","大阪府立桜塚高等学校","大阪府立牧野高等学校","大阪府立和泉高等学校","大阪府立泉陽高等学校"];
+// 大阪府「私立高等学校の一覧（全日制・通信制）」令和8年4月1日現在をもとに登録
+const privateSchools=[
+"清風高等学校","大阪星光学院高等学校","興國高等学校","明星高等学校","東大阪大学柏原高等学校",
+"金蘭会高等学校","相愛高等学校","大阪女学院高等学校","四天王寺高等学校","好文学園女子高等学校","大阪成蹊女子高等学校","プール学院高等学校","大谷高等学校","帝塚山学院高等学校","城南学園高等学校","梅花高等学校","宣真高等学校","大阪薫英女学院高等学校","樟蔭高等学校","香ヶ丘リベルテ高等学校","堺リベラル高等学校",
+"追手門学院大手前高等学校","ヴェリタス城星学園高等学校","英真学園高等学校","大阪偕星学園高等学校","金光藤蔭高等学校","常翔学園高等学校","開明高等学校","大阪産業大学附属高等学校","大阪信愛学院高等学校","桃山学院高等学校","あべの翔学高等学校","明浄学院高等学校","上宮高等学校","大阪夕陽丘学園高等学校","浪速高等学校","大阪学芸高等学校","建国高等学校","清明学院高等学校","大阪金剛インターナショナル高等学校","関西大学北陽高等学校","大阪高等学校","昇陽高等学校","箕面自由学園高等学校","履正社高等学校","大商学園高等学校","箕面学園高等学校","関西学院千里国際高等部","アサンプション国際高等学校","金蘭千里高等学校","関西大学第一高等学校","大阪学院大学高等学校","金光大阪高等学校","大阪青凌高等学校","追手門学院高等学校","関西大倉高等学校","早稲田大阪高等学校","関西大学高等部","高槻高等学校","星翔高等学校","大阪電気通信大学高等学校","大阪国際高等学校","東海大学付属大阪仰星高等学校","常翔啓光学園高等学校","香里ヌヴェール学院高等学校","同志社香里高等学校","大阪桐蔭高等学校","太成学院大学高等学校","四條畷学園高等学校","関西創価高等学校","金光八尾高等学校","関西福祉科学大学高等学校","四天王寺東高等学校","大阪緑涼高等学校","大阪商業大学高等学校","アナン学園高等学校","近畿大学附属高等学校","東大阪大学敬愛高等学校","ピーエル学園高等学校","利晶学園高等学校","大阪暁光高等学校","清教学園高等学校","上宮太子高等学校","阪南大学高等学校","大阪体育大学浪商高等学校","帝塚山学院泉ケ丘高等学校","東大谷高等学校","精華高等学校","利晶学園大阪立命館高等学校","大阪商業大学堺高等学校","賢明学院高等学校","近畿大学泉州高等学校","清風南海高等学校","羽衣学園高等学校",
+"向陽台高等学校","長尾谷高等学校","大阪つくば開成高等学校","英風高等学校","天王寺学館高等学校","YMCA学院高等学校","東朋学園高等学校","八洲学園高等学校","秋桜高等学校","神須学園高等学校","近畿大阪高等学校","甲英高等学校","ルネサンス大阪高等学校"
+];
+const sampleSchools=[...new Set([...publicSchools,...privateSchools])];
+let savedSchools=JSON.parse(localStorage.getItem("interviewSchools")||"[]");
+let schools=[...new Set([...sampleSchools,...(Array.isArray(savedSchools)?savedSchools:[])])];
+let questions=[],index=0,records=[],profile={},sessionData=null,previousAnswers=[];
+try{const pa=JSON.parse(localStorage.getItem("interviewAnswers")||"[]");if(Array.isArray(pa))previousAnswers=pa;}catch(e){}
+function saveAnswers(){try{localStorage.setItem("interviewAnswers",JSON.stringify(previousAnswers));}catch(e){}}
+function clearSavedAnswers(){if(!confirm("保存してある回答をすべて消去します。よろしいですか？"))return;previousAnswers=[];try{localStorage.removeItem("interviewAnswers");}catch(e){}alert("保存した回答を消去しました。");}
+const $=id=>document.getElementById(id);
+function show(id){["home","profile","interview","feedback","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function renderSchools(){ $("schools").innerHTML=schools.map(s=>`<option value="${escapeHtml(s)}">`).join("");}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
+function prepareGame(keepPrevious=false){
+ profile={name:$("student").value.trim(),school:$("school").value.trim(),course:$("course").value.trim(),strength:$("strength").value.trim(),weakness:$("weakness").value.trim(),effort:$("effort").value.trim(),club:$("club").value.trim(),future:$("future").value.trim(),schoolFeatures:$("schoolFeatures").value.trim()};
+ if(!profile.school){alert("志望校を入力してください。");return;}
+ localStorage.setItem("interviewProfile",JSON.stringify(profile));
+ const first={c:"基本質問",q:"出身中学校と名前を教えてください。",a:"中学校名と氏名を、面接官に聞こえるようにはっきりと答えましょう。",id:0,personal:false};
+ questions=[first,...baseQuestions.map((x,i)=>({...x,id:i+1,personal:false}))];index=0;records=[];sessionData=null;show("interview");renderQuestion();
+}
+function renderQuestion(){const q=questions[index];$("counter").textContent=`第${index+1}問 / ${questions.length}問`;$("category").textContent=q.c;$("question").textContent=q.q;$("answer").value=previousAnswers[index]||"";$("chars").textContent=$("answer").value.length+"文字";$("bar").style.width=(index/questions.length*100)+"%";$("aiStatus").textContent="質問ごとの回答ポイントを確認できます。回答の内容をAIが理解しているわけではありません。";$("situationTips").innerHTML=tipsHtml(q,"",false);$("answer").oninput=()=>{$("chars").textContent=$("answer").value.length+"文字";previousAnswers[index]=$("answer").value;saveAnswers();};}
+function evaluateAnswer() {
+  const answer = $("answer").value.trim();
+  if (answer.length < 5) {
+    alert("もう少し詳しく回答してみましょう。（5文字以上）");
+    return;
+  }
+  const button = $("submitAnswer");
+  button.disabled = true;
+  try {
+    const q = questions[index];
+    const guide = questionGuide(q, answer);
+    const feedback = {
+      advice: q.a,
+      points: guide.points || [],
+      example: guide.example || "「私は〇〇です。理由は△△だからです。高校では□□に取り組みたいです。」"
+    };
+    renderFeedback(q, feedback, answer);
+    records.push({ q, answer });
+    previousAnswers[index] = answer;
+    saveAnswers();
+    show("feedback");
+  } catch (error) {
+    console.error("回答表示エラー:", error);
+    alert("回答の振り返りを表示できませんでした。もう一度お試しください。");
+  } finally {
+    button.disabled = false;
+  }
+}
+const noneRe=/(入っていません|入っていなかった|入っておりません|所属していません|所属していなかった|やっていません|やっていなかった|していません|しませんでした|入りませんでした|ありません|ありませんでした|特になし|^なし|^無し)/;
+const noPlanRe=/(入る予定は(ありません|ない)|入る予定はありません|入りません|入らない|入るつもりは(ありません|ない)|考えていません|予定はありません|予定はない|やらない|やりません)/;
+const situationAdvice={
+ 4:{title:"高校で部活動に入る予定がない場合",
+  detect:(a,p)=>noPlanRe.test(a),
+  points:["「面倒だから」「やりたくないから」など、否定的な理由は避ける","前向きな理由を伝える（学習との両立、資格の勉強、習い事・地域活動への集中、通学時間 など）","部活動の代わりに、高校で力を入れたいこと（学習・資格・行事・委員会・生徒会・ボランティアなど）を具体的に挙げる","まだ迷っている場合は「入学後に見学して決めたい」と、関心のある分野も添えて伝える","志望校の特徴や行事と結び付けると、意欲が伝わりやすい"],
+  example:p=>`「高校では部活動に入る予定はありません。${p.future?"私は"+p.future+"に力を入れたいと考えているからです。":"〇〇に集中して取り組みたいからです。"}その代わり、学習と〇〇の両立を大切にし、体育祭や文化祭などの学校行事や委員会活動には積極的に参加したいです。」`},
+ 6:{title:"中学校で部活動に入っていなかった場合",
+  detect:(a,p)=>noneRe.test(a)||/^(なし|無し|特になし|ありません|入っていません)/.test(p.club||""),
+  points:["入っていなかったことは正直に伝える。ただし「入っていません」だけで終わらせない","理由は前向きに簡潔に伝える（学習・習い事・家庭の事情など）。話しにくい事情は詳しく話さなくてよい","部活動の代わりに力を入れたこと（習い事、地域活動、委員会・係、学習、読書、家の手伝いなど）を具体的に説明する","その経験で身に付けた力を述べ、高校でどう生かしたいかにつなげる"],
+  example:p=>`「中学校では部活動には所属していませんでした。${p.effort?p.effort+"に力を入れていたためです。":"〇〇に力を入れていたためです。"}その中で△△に取り組み、□□という力を身に付けました。高校ではその力を生かして、〇〇に挑戦したいです。」`},
+ 8:{title:"中学校で委員会に所属していなかった場合",
+  detect:(a,p)=>noneRe.test(a)||/^(なし|無し|特になし|ありません)/.test(p.club||""),
+  points:["委員会に所属していなかったことは正直に伝える","委員会以外の役割（学級の係活動、日直・当番、行事での役割、クラスの仕事 など）を挙げる","その役割で担当したこと・工夫したこと・学んだことを具体的に説明する","高校では委員会や係活動など、学校のために働く機会に積極的に取り組みたい意欲を伝える"],
+  example:p=>`「委員会には所属していませんでしたが、学級の〇〇係を担当しました。${p.club?"（"+p.club+"）":""}クラスのみんなが困らないよう、△△を工夫しました。この経験から責任を持って続けることの大切さを学びました。高校では委員会活動にも挑戦したいです。」`}
+};
+function tipsHtml(q,answer,fromFeedback){
+ const t=situationAdvice[q.id];if(!t)return "";
+ const hit=t.detect(answer||"",profile||{});
+ const body=(hit&&fromFeedback?`<div class="hit">✔ あなたの回答はこのケースに当てはまりそうです</div>`:"")+
+  `<ul>${t.points.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul><div class="muted">回答例（自分の状況に合わせて書き換えよう）</div><div class="ex">${escapeHtml(t.example(profile||{}))}</div>`;
+ const open=(fromFeedback||hit||t.detect("",profile||{}))?" open":"";
+ return `<details class="tips"${open}><summary>💡 ${escapeHtml(t.title)}</summary>${body}</details>`;
+}
+function questionGuide(q,a){
+ const id=q.id||0, checks=[], points=[], example=[];
+ const add=(label,pattern,tip)=>{
+  const ok = pattern instanceof RegExp ? pattern.test(a) : Boolean(pattern);
+  checks.push({label,ok,tip});
+ };
+ switch(id){
+ case 0:
+  points.push("出身中学校名と氏名を、最初に伝える","面接官の方を見て、聞き取りやすい声ではっきり話す","長く説明しすぎず、簡潔に答える");
+  example.push(`「${"出身中学校"||"〇〇中学校"}から来ました、${profile.name||"〇〇"}です。本日はよろしくお願いいたします。」`);
+  add("中学校名",/中学校/.test(a),"中学校名を入れましょう。");add("氏名",a.length>=7,"自分の名前をはっきり伝えましょう。");break;
+ case 1:
+  points.push("志望校を選んだ具体的な理由を述べる","学校の特徴と、自分の興味・目標を結び付ける","入学後にどのように学びたいかを伝える");
+  add("学校の特徴",/(特徴|教育|授業|探究|進学|資格|部活動|校風|行事|コース)/.test(a),"学校の授業・教育活動・校風など、具体的な特徴を一つ挙げましょう。");
+  add("自分とのつながり",/(私|自分|興味|目標|将来|学びたい|挑戦)/.test(a),"その特徴が自分の興味や目標にどうつながるのか説明しましょう。");
+  add("入学後の意欲",/(入学|高校|頑張|取り組|学びたい)/.test(a),"入学後に何を頑張りたいかを最後に加えましょう。");
+  example.push(`「貴校の${profile.schoolFeatures||"〇〇という特徴"}に魅力を感じました。私は${profile.effort||"中学校での経験"}を通して〇〇に関心を持ちました。入学後はその学びを深め、〇〇に挑戦したいです。」`);break;
+ case 2:
+  points.push("出来事が分かるように、場面を具体的に説明する","そのとき自分がどう行動したかを伝える","経験から学んだことや成長した点を述べる");
+  add("具体的な出来事",/(大会|行事|文化祭|体育祭|修学旅行|部活|委員会|合唱|発表|練習|試合)/.test(a),"いつ・どんな場面の出来事か、具体的に説明しましょう。");
+  add("自分の行動",/(私|自分|取り組|努力|工夫|協力|挑戦)/.test(a),"そのとき自分が何をしたのかを加えましょう。");
+  add("学び・成長",/(学|気づ|成長|分か|大切|今後|生か)/.test(a),"経験を通して学んだことや、今後に生かしたいことを述べましょう。");
+  example.push("「特に印象に残っているのは〇〇です。私はその中で〇〇に取り組み、△△を工夫しました。この経験から□□の大切さを学びました。」");break;
+ case 3:
+  points.push("高校で取り組みたいことを一つ以上具体的に挙げる","なぜそれに取り組みたいのか理由を説明する","どのように努力するか、目標を伝える");
+  add("具体的な目標",/(勉強|学習|資格|部活|行事|探究|英語|進路|友人|生徒会)/.test(a),"学習・資格・行事・部活動など、取り組みたい内容を具体的に挙げましょう。");
+  add("理由",/(ので|ため|から|興味|将来|目標)/.test(a),"なぜ取り組みたいのか、自分の理由を説明しましょう。");
+  add("努力の仕方",/(毎日|計画|継続|積極|努力|挑戦|参加|取り組)/.test(a),"目標に向けて、どのように行動するかを加えましょう。");
+  example.push("「高校では〇〇に力を入れたいです。理由は〇〇だからです。そのために、日々〇〇を続け、△△を目標に努力したいです。」");break;
+ case 4:
+  points.push("希望する部活動を明確に答える","その部活動を選んだ理由や経験を伝える","高校での目標や取り組む姿勢を述べる");
+  add("部活動名",/(部|クラブ|運動|文化|吹奏楽|美術|サッカー|野球|バスケ|テニス|陸上)/.test(a),"希望する部活動名を具体的に伝えましょう。");
+  add("理由・経験",/(好き|興味|経験|中学校|憧|続け|挑戦)/.test(a),"その部活動を選んだ理由や、これまでの経験を説明しましょう。");
+  add("高校での目標",/(頑張|努力|上達|大会|仲間|技術|目標)/.test(a),"高校でどのような目標を持って取り組みたいかを加えましょう。");
+  example.push("「〇〇部に入りたいと考えています。中学校で〇〇を経験し、さらに続けたいと思ったからです。高校では〇〇を目標に、仲間と協力して努力したいです。」");break;
+ case 5: case 10:
+  points.push("夢や希望する職業を具体的に伝える","その夢を持ったきっかけや理由を説明する","実現に向けて高校で努力したいことを述べる");
+  add("夢・職業",/(先生|看護|医療|保育|公務員|美容|技術|スポーツ|職|仕事|人の役|社会)/.test(a),"将来の夢や希望する職業を、できるだけ具体的に伝えましょう。");
+  add("理由・きっかけ",/(きっかけ|理由|憧|経験|助け|好き|興味)/.test(a),"その夢を持ったきっかけや、そう考える理由を加えましょう。");
+  add("実現への努力",/(高校|勉強|資格|努力|学|経験|身に付け)/.test(a),"夢に近づくため、高校で何を学びたいかを伝えましょう。");
+  example.push("「将来は〇〇の仕事に就きたいと考えています。〇〇という経験から、その仕事に興味を持ちました。高校では〇〇を学び、必要な力を身に付けたいです。」");break;
+ case 6:
+  points.push("所属していた部活動・クラブ名と期間を伝える","自分の役割や具体的な活動内容を説明する","努力したことや身に付けた力を述べる");
+  add("所属・期間",/(部|クラブ|年|年間|所属|入部)/.test(a),"部活動名と、いつからいつまで活動したかを伝えましょう。");
+  add("活動・役割",/(キャプテン|部長|副部長|係|役割|練習|大会|試合|毎日|担当)/.test(a),"自分の役割や、普段どのような活動をしたかを加えましょう。");
+  add("得た経験",/(学|成長|協力|忍耐|継続|努力|責任)/.test(a),"活動を通して学んだことや成長した点を述べましょう。");
+  example.push("「私は〇〇部に〇年間所属していました。〇〇を担当し、特に△△に力を入れました。その経験から□□の大切さを学びました。」");break;
+ case 7:
+  points.push("自分の長所・強みを一つに絞って伝える","その長所が表れた具体的な経験を説明する","高校生活でどのように生かすかを述べる");
+  add("強み",/(長所|強み|得意|粘り|責任感|協力|継続|積極|明る|集中)/.test(a),"自分の強みを一つ、はっきりと伝えましょう。");
+  add("経験",/(例えば|経験|とき|場面|部活|委員会|行事|勉強)/.test(a),"強みが発揮された具体的な経験を挙げましょう。");
+  add("高校で生かす",/(高校|入学|生か|活か|取り組|頑張)/.test(a),"その強みを高校生活でどう生かすかを伝えましょう。");
+  example.push(`「私の強みは${profile.strength||"〇〇"}です。中学校では〇〇の場面でこの強みを発揮しました。高校でもこの強みを生かし、〇〇に取り組みたいです。」`);break;
+ case 8:
+  points.push("委員会名と担当した役割を伝える","実際に行った活動や工夫を説明する","活動を通して学んだことを述べる");
+  add("委員会名",/(委員会|保健|図書|放送|体育|美化|給食|生活|学級)/.test(a),"所属していた委員会名を具体的に伝えましょう。");
+  add("活動内容",/(活動|担当|企画|呼びかけ|準備|運営|工夫|取り組)/.test(a),"どのような仕事を担当し、何をしたのか説明しましょう。");
+  add("学び",/(学|責任|協力|気づ|成長|大切)/.test(a),"活動を通して学んだことや、成長した点を加えましょう。");
+  example.push("「〇〇委員会に所属し、〇〇を担当しました。特に△△の活動では、□□を工夫しました。この経験から〇〇を学びました。」");break;
+ case 9:
+  points.push("本の題名と作者を伝える","印象に残った内容や場面を具体的に説明する","読んで感じたことや考えたことを述べる");
+  add("本の情報",/(という本|著者|作者|題名|本を|読み)/.test(a),"本の題名や作者を最初に伝えましょう。");
+  add("内容・場面",/(主人公|物語|内容|場面|登場|話)/.test(a),"どのような内容か、印象に残った場面を説明しましょう。");
+  add("感想・考え",/(感じ|考え|思|学|印象|大切|自分)/.test(a),"読んで何を感じ、どのように考えたかを加えましょう。");
+  example.push("「最近、〇〇という本を読みました。特に〇〇の場面が印象に残っています。そこから〇〇について考え、自分も〇〇したいと思いました。」");break;
+ case 11:
+  points.push("ニュースの内容を簡潔に説明する","なぜそのニュースに関心を持ったのか伝える","自分の考えや今後注目したい点を述べる");
+  add("ニュースの内容",/(ニュース|報道|事件|地震|災害|選挙|環境|物価|世界|社会|大会)/.test(a),"どのようなニュースなのか、内容を簡潔に説明しましょう。");
+  add("関心を持った理由",/(理由|印象|気にな|驚|身近|関係|影響)/.test(a),"なぜそのニュースが印象に残ったのかを説明しましょう。");
+  add("自分の考え",/(思|考え|必要|大切|問題|自分|今後)/.test(a),"ニュースについて自分がどう考えたかを述べましょう。");
+  example.push("「〇〇というニュースが印象に残っています。〇〇という内容で、△△の点に関心を持ちました。私はこの問題について〇〇が大切だと考えます。」");break;
+ case 12:
+  points.push("通学に使う交通手段を具体的に伝える","片道の所要時間を数字で答える","必要に応じて乗り換えや徒歩の時間も説明する");
+  add("交通手段",/(徒歩|自転車|電車|バス|自動車|分)/.test(a),"徒歩・自転車・電車・バスなど、交通手段を具体的に伝えましょう。");
+  add("所要時間",/\d+\s*分|約.{0,5}分/.test(a),"片道何分か、数字を使って答えましょう。");
+  add("経路の説明",/(乗り換え|駅|停留所|徒歩|直通|から)/.test(a),"乗り換えや駅から学校までの移動があれば説明しましょう。");
+  example.push("「自宅から〇〇駅まで徒歩で〇分、電車で〇分ほどです。乗り換えは〇回で、通学時間は片道約〇分です。」");break;
+ }
+ const missing=checks.filter(x=>!x.ok);
+ return {points,checks,missing,example:example.join("\n")};
+}
+function renderFeedback(q, r, answer) {
+  $("fbCounter").textContent = `第${index+1}問の振り返り`;
+  $("fbCategory").textContent = q.c;
+  $("fbContent").innerHTML =
+    `<h3>あなたの回答</h3><div class="notice">${escapeHtml(answer)}</div>` +
+    `<h3>この質問の回答ポイント</h3><p>${escapeHtml(r.advice || q.a)}</p>` +
+    `<h3>この質問で押さえたいポイント</h3><ul>${(r.points || []).map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>` +
+    `<h3>回答例（そのまま暗記せず、自分の経験に置き換えよう）</h3><div class="notice">${escapeHtml(r.example || "")}</div>` +
+    tipsHtml(q, answer, true);
+}
+function nextQuestion(){index++;if(index<questions.length){show("interview");renderQuestion();}else finish();}
+function finish(){
+ show("result");
+ $("resultIcon").textContent = "🎉";
+ $("resultTitle").textContent = "面接練習おつかれさまでした！";
+ $("summary").innerHTML = "<table><thead><tr><th>問題</th><th>回答</th></tr></thead><tbody>" +
+   records.map((r,i)=>`<tr><td>${i+1}. ${escapeHtml(r.q.q)}</td><td style="white-space:pre-wrap">${escapeHtml(r.answer)}</td></tr>`).join("") +
+   "</tbody></table>";
+ $("overallAdvice").textContent = "回答を見直し、質問ごとのポイントを意識しながら、実際に声に出して練習してみましょう。";
+ sessionData = {
+   date: new Date().toISOString(),
+   student: profile.name || "",
+   school: profile.school || "",
+   course: profile.course || "",
+   strength: profile.strength || "",
+   weakness: profile.weakness || "",
+   effort: profile.effort || "",
+   club: profile.club || "",
+   future: profile.future || "",
+   schoolFeatures: profile.schoolFeatures || "",
+   questionCount: records.length,
+   records: records.map(r=>({question:r.q.q, category:r.q.c, answer:r.answer}))
+ };
+ localStorage.setItem("interviewLastResult", JSON.stringify(sessionData));
+ let history = [];
+ try { history = JSON.parse(localStorage.getItem("interviewHistory") || "[]"); } catch(e) {}
+ history.push(sessionData);
+ localStorage.setItem("interviewHistory", JSON.stringify(history.slice(-30)));
+}
+
+function reportHtml(pt){
+ const d=sessionData, e=escapeHtml, dt=new Date(d.date).toLocaleDateString("ja-JP",{year:"numeric",month:"long",day:"numeric"});
+ const th="background:#e8f0fa;color:#17345c;font-weight:bold;border:1px solid #9fb3c8;padding:2px 4px;vertical-align:top;";
+ const td="border:1px solid #9fb3c8;padding:2px 4px;vertical-align:top;white-space:pre-wrap;word-break:break-word;";
+ const pr=(l1,v1,l2,v2)=>`<tr><td style="${th}width:17%">${l1}</td><td style="${td}width:33%">${e(v1||"")}</td><td style="${th}width:17%">${l2}</td><td style="${td}width:33%">${e(v2||"")}</td></tr>`;
+ return `<div style="font-family:'Yu Gothic','Meiryo',sans-serif;font-size:${pt}pt;line-height:1.35;color:#000;width:190mm">
+ <div style="background:#17345c;color:#fff;padding:4px 8px;font-size:${pt+4}pt;font-weight:bold">高校入試 面接練習 回答記録</div>
+ <div style="text-align:right;margin:2px 0 3px">実施日：${e(dt)}</div>
+ <table style="width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:5px;font-size:${pt}pt">
+  ${pr("名前",d.student,"志望校",d.school)}
+  ${pr("学科・コース",d.course,"中学校で頑張ったこと",d.effort)}
+  ${pr("長所",d.strength,"短所",d.weakness)}
+  ${pr("部活動・委員会・係活動",d.club,"高校で頑張りたいこと・将来の目標",d.future)}
+  <tr><td style="${th}">志望校の特徴</td><td style="${td}" colspan="3">${e(d.schoolFeatures||"")}</td></tr>
+ </table>
+ <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:${pt}pt">
+  <tr><td style="${th}width:4%;text-align:center">No.</td><td style="${th}width:32%">質問</td><td style="${th}width:64%">回答</td></tr>
+  ${d.records.map((r,i)=>`<tr><td style="${td}text-align:center">${i+1}</td><td style="${td}">${e(r.question)}</td><td style="${td}">${e(r.answer)}</td></tr>`).join("")}
+ </table></div>`;
+}
+function fitFontPt(){
+ const ruler=document.createElement("div");ruler.style.cssText="position:absolute;left:-9999px;top:0;height:275mm;width:1px";document.body.appendChild(ruler);
+ const maxH=ruler.offsetHeight;ruler.remove();
+ const box=document.createElement("div");box.style.cssText="position:absolute;left:-9999px;top:0;width:190mm";document.body.appendChild(box);
+ let pt=10;
+ for(;pt>6;pt-=0.5){box.innerHTML=reportHtml(pt);if(box.offsetHeight<=maxH)break;}
+ box.remove();return pt;
+}
+function downloadWord(){
+ if(!sessionData){alert("回答記録がありません。");return;}
+ const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>面接練習 回答記録</title><style>@page{size:A4;margin:10mm}body{margin:0}</style></head><body>${reportHtml(fitFontPt())}</body></html>`;
+ const date=new Date(sessionData.date).toISOString().slice(0,10);
+ const safe=String(sessionData.student||"生徒").replace(/[\\/:*?"<>|]/g,"_");
+ downloadText(`面接練習回答_${safe}_${date}.doc`,html,"application/msword");
+}
+function csvCell(v){return '"'+String(v??"").replace(/"/g,'""').replace(/\r?\n/g,' ')+'"';}
+function downloadText(filename,content,type){
+ const blob=new Blob(["\ufeff",content],{type});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");
+ a.href=url;a.type=type;a.download=(type.includes("text/csv") && !filename.toLowerCase().endsWith(".csv")) ? filename+".csv" : filename;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function downloadSessionCSV(){
+ if(!sessionData){alert("回答記録がありません。");return;}
+ const rows = [["実施日時","名前","志望校","学科・コース","長所","短所","中学校で頑張ったこと","部活動・委員会・係活動","高校で頑張りたいこと・将来の目標","志望校の特徴","問題番号","カテゴリ","質問","回答"]];
+ sessionData.records.forEach((r,i)=>rows.push([
+   sessionData.date, sessionData.student, sessionData.school, sessionData.course,
+   sessionData.strength, sessionData.weakness, sessionData.effort, sessionData.club,
+   sessionData.future, sessionData.schoolFeatures,
+   i+1, r.category, r.question, r.answer
+ ]));
+ const csv = rows.map(row=>row.map(csvCell).join(",")).join("\r\n");
+ const date = new Date(sessionData.date).toISOString().slice(0,10);
+ const safeStudent = String(sessionData.student || "生徒").replace(/[\\/:*?"<>|]/g, "_");
+ downloadText(`面接練習回答_${safeStudent}_${date}.csv`, csv, "text/csv;charset=utf-8");
+}
+
+function restart(){prepareGame(true);}
+(function init(){renderSchools();try{const p=JSON.parse(localStorage.getItem("interviewProfile"));if(p){if(p.policy&&!p.schoolFeatures)p.schoolFeatures=p.policy;for(const k of Object.keys(p))if($(k))$(k).value=p[k];if(p.name&&$("student"))$("student").value=p.name;}}catch(e){}})();
+</script>
+</body></html>
